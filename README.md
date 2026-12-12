@@ -29,7 +29,7 @@ Built with FastAPI, ChromaDB, sentence-transformers and OpenAI. The chat page is
  Question
     |
     v
- Embed the question  ->  top 5 similar chunks  ->  OpenAI model writes the answer from them
+ Embed the question  ->  top 10 similar chunks  ->  OpenAI model writes the answer from them
     |
     v
  Answer + the chunks it used (file, page, text)
