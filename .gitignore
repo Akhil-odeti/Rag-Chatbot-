@@ -1,0 +1,25 @@
+# Secrets: never commit your API key
+.env
+
+# Virtual environments
+rag/
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Runtime data: uploaded PDFs and the vector database
+data/*
+!data/.gitkeep
+
+# Local-only folders
+archive/
+.claude/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

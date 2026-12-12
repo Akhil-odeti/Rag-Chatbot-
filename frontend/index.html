@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=2">
+</head>
+<body>
+<div class="app">
+
+  <nav class="rail" aria-label="Main">
+    <div class="logo" aria-hidden="true">DA</div>
+    <button class="rail-btn active" type="button" data-view="chat" aria-label="Chat" title="Chat" aria-pressed="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+    </button>
+    <button class="rail-btn" type="button" data-view="documents" aria-label="Documents" title="Documents" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+    </button>
+    <button class="rail-btn" type="button" id="rail-upload" aria-label="Upload PDF" title="Upload PDF">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M5 20h14"/></svg>
+    </button>
+    <button class="rail-btn rail-bottom" type="button" id="rail-key" aria-label="OpenAI API key" title="OpenAI API key">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3"/><path d="M16 7l3 3"/><path d="M14 9l2 2"/></svg>
+      <i class="key-dot" id="key-dot" hidden></i>
+    </button>
+  </nav>
+
+  <main class="chat">
+    <header class="chat-header">
+      <h1 class="title">Document Assistant</h1>
+      <div class="header-right">
+        <div class="status" id="status" role="status"><i></i><span>Ready</span></div>
+        <button class="new-chat" id="key-btn" type="button">API key</button>
+        <button class="new-chat" id="new-chat" type="button">New chat</button>
+      </div>
+    </header>
+
+    <div class="scroll" id="scroll">
+      <div class="body">
+
+        <section id="view-chat" aria-label="Chat">
+          <div id="welcome" class="welcome">
+            <div>
+              <h2 class="welcome-title">Ask your documents anything.</h2>
+              <p class="welcome-sub">Upload PDFs and get answers with the exact file and page they came from, tables included.</p>
+            </div>
+            <button class="dropzone" id="dropzone" type="button">
+              <span class="drop-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M5 20h14"/></svg></span>
+              <span>
+                <span class="drop-title">Drop a PDF here, or <u>browse</u></span>
+                <span class="drop-sub">Digital PDFs up to 50 MB. Duplicates are skipped automatically.</span>
+              </span>
+            </button>
+            <div>
+              <div class="starters-label">Try asking</div>
+              <div class="starter-grid">
+                <button class="starter" type="button">What were the units produced in Q1?</button>
+                <button class="starter" type="button">Which region had the lowest on-time delivery?</button>
+                <button class="starter" type="button">Summarize the planned investments.</button>
+              </div>
+            </div>
+          </div>
+          <div id="messages" class="messages" aria-live="polite"></div>
+        </section>
+
+        <section id="view-documents" aria-label="Documents" hidden>
+          <h2 class="section-title">Documents</h2>
+          <div id="documents-body"></div>
+        </section>
+
+      </div>
+    </div>
+
+    <div class="composer-wrap">
+      <form class="composer" id="composer" autocomplete="off">
+        <button class="clip" id="attach" type="button" aria-label="Attach a PDF" title="Attach a PDF">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg>
+        </button>
+        <textarea id="question" rows="1" placeholder="Ask a question about your documents…" aria-label="Question" maxlength="2000"></textarea>
+        <button class="send" id="send" type="submit" aria-label="Send">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+      <div class="footnote">Answers are generated from your uploaded PDFs only.</div>
+    </div>
+  </main>
+
+</div>
+
+<dialog class="key-dialog" id="key-dialog" aria-labelledby="key-title">
+  <form id="key-form" autocomplete="off">
+    <h2 id="key-title">OpenAI API key</h2>
+    <p class="key-help">Answers are written by an OpenAI model, so the chat needs your own key.
+      Get one at <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com/api-keys</a>.</p>
+    <label class="key-label" for="key-input">API key</label>
+    <div class="key-field">
+      <input id="key-input" type="password" placeholder="sk-…" spellcheck="false" autocapitalize="off" autocomplete="off">
+      <button type="button" class="key-toggle" id="key-toggle" aria-pressed="false">Show</button>
+    </div>
+    <p class="key-note">Saved only in this browser and sent only to this app's own server with each question.</p>
+    <p class="key-error" id="key-error" role="alert" hidden></p>
+    <div class="key-actions">
+      <button type="button" class="key-remove" id="key-remove" hidden>Remove key</button>
+      <span class="key-spacer"></span>
+      <button type="button" class="new-chat" id="key-cancel">Cancel</button>
+      <button type="submit" class="key-save">Save key</button>
+    </div>
+  </form>
+</dialog>
+
+<input type="file" id="file-input" accept="application/pdf,.pdf" multiple hidden>
+<script src="js/app.js?v=2"></script>
+</body>
+</html>

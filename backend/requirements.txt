@@ -1,0 +1,24 @@
+# PyTorch, CUDA 12.6 build. For CPU only, delete these two lines and run `pip install torch` instead.
+# Other packages still come from PyPI.
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.14.1+cu126
+
+# Vector store and embeddings
+chromadb==1.5.9
+langchain-core==1.9.1
+langchain-chroma==1.2.0
+langchain-huggingface==1.3.0
+sentence-transformers==6.3.0
+
+# PDF ingestion
+pymupdf==2.2
+langchain-text-splitters==1.2.0
+
+# Answer generation
+langchain-openai==1.8.7
+python-dotenv==1.2.4
+
+# API
+fastapi==0.165.2
+uvicorn==0.55.0
+python-multipart==0.0.34
