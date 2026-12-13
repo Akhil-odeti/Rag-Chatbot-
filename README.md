@@ -1,7 +1,4 @@
 
-
-https://github.com/user-attachments/assets/7a377e72-d836-4729-afc6-79827ecabe14
-
 # Document Assistant: a RAG chatbot for PDFs
 
 Upload PDF documents and ask questions about them in plain language. Every answer comes with the file and page it was taken from, and you can open the original PDF at that page with one click.
@@ -74,6 +71,9 @@ Built with FastAPI, ChromaDB, sentence-transformers and OpenAI. The chat page is
 ├── .env.example                 Template for your API key
 └── README.md
 ```
+## Demo 
+
+https://github.com/user-attachments/assets/7a377e72-d836-4729-afc6-79827ecabe14
 
 ## Getting started
 
